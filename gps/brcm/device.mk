@@ -1,13 +1,18 @@
 BOARD_VENDOR_SEPOLICY_DIRS += device/google/gs-common/gps/brcm/sepolicy
 
-PRODUCT_SOONG_NAMESPACES += device/google/gs-common/gps/brcm/prebuilt
+PRODUCT_SOONG_NAMESPACES += vendor/broadcom/gps/bcm47765
 
-ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
-  $(call soong_config_set, SensorHub_debug, assertion, true)
-endif
+SOONG_CONFIG_NAMESPACES += gpssdk
+SOONG_CONFIG_gpssdk += sdkv1
+SOONG_CONFIG_gpssdk_sdkv1 ?= false
+
+SOONG_CONFIG_NAMESPACES += gpssdk
+SOONG_CONFIG_gpssdk += gpsmcuversion
+SOONG_CONFIG_gpssdk_gpsmcuversion ?= gpsv2_$(TARGET_BUILD_VARIANT)
 
 PRODUCT_PACKAGES += \
 	bcm47765_gps_package \
+	sitril-gps \
 	android.hardware.location.gps.prebuilt.xml
 
 PRODUCT_PACKAGES_DEBUG += \
