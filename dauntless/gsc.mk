@@ -9,7 +9,6 @@ PRODUCT_PACKAGES += \
     android.hardware.weaver-service.citadel \
     android.hardware.authsecret-service.citadel \
     android.hardware.oemlock-service.citadel \
-    android.hardware.identity@1.0-service.citadel \
     init_citadel \
     android.hardware.strongbox_keystore.xml \
     android.hardware.security.keymint-service.citadel \
@@ -19,5 +18,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES_DEBUG += citadel_integration_tests \
                           pwntest \
                           nugget_targeted_tests \
-                          CitadelProvision
+                          CitadelProvision \
+                          nugget_aidl_test_weaver
 endif
